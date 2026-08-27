@@ -1,0 +1,281 @@
+numbers = [1, 2, 3]
+
+iterator = iter(numbers)
+
+Here:
+
+numbers → Iterable
+iterator → Iterator
+7. Creating a Custom Iterator
+
+A custom iterator can be created using __iter__() and __next__().
+
+class Count:
+
+    def __init__(self, limit):
+        self.number = 1
+        self.limit = limit
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+
+        if self.number <= self.limit:
+            value = self.number
+            self.number += 1
+            return value
+
+        raise StopIteration
+
+
+counter = Count(3)
+
+for number in counter:
+    print(number)
+
+Output:
+
+1
+2
+3
+8. What is a Generator?
+
+A generator is a special type of iterator that generates values one at a time.
+
+Generators are created using a function containing the yield keyword.
+
+9. Generator Function
+
+Example:
+
+def numbers():
+    yield 1
+    yield 2
+    yield 3
+
+
+for number in numbers():
+    print(number)
+
+Output:
+
+1
+2
+3
+
+Each yield produces one value.
+
+10. yield
+
+The yield keyword returns a value from a generator and pauses the function.
+
+When the generator is called again, execution continues from where it stopped.
+
+def count():
+    yield 1
+    yield 2
+    yield 3
+
+
+generator = count()
+
+print(next(generator))
+print(next(generator))
+print(next(generator))
+
+Output:
+
+1
+2
+3
+11. Generator vs Normal Function
+Normal Function
+def numbers():
+    return [1, 2, 3]
+
+result = numbers()
+
+print(result)
+
+The complete list is created in memory.
+
+Generator
+def numbers():
+    yield 1
+    yield 2
+    yield 3
+
+result = numbers()
+
+Values are generated one at a time.
+
+12. yield vs return
+yield	return
+Used in generators	Used in normal functions
+Produces values one at a time	Returns a final result
+Pauses function execution	Ends function execution
+Can resume execution	Cannot resume the function
+
+Example:
+
+def generator():
+    yield 10
+    yield 20
+13. Generator with a Loop
+
+Generators are commonly used with loops.
+
+def squares(n):
+
+    for i in range(1, n + 1):
+        yield i * i
+
+
+for value in squares(5):
+    print(value)
+
+Output:
+
+1
+4
+9
+16
+25
+14. Generator Expression
+
+A generator expression is similar to a list comprehension but uses parentheses.
+
+List Comprehension
+numbers = [x * x for x in range(5)]
+
+print(numbers)
+Generator Expression
+numbers = (x * x for x in range(5))
+
+print(numbers)
+
+Values can be retrieved using next():
+
+print(next(numbers))
+print(next(numbers))
+
+Output:
+
+0
+1
+15. Generator and Memory Efficiency
+
+Generators are useful when working with large data because they produce values one at a time instead of creating the complete collection in memory.
+
+Example:
+
+def large_numbers():
+
+    for number in range(1000000):
+        yield number
+
+The generator produces each number only when needed.
+
+16. Practical Example
+
+Generate even numbers:
+
+def even_numbers(limit):
+
+    for number in range(1, limit + 1):
+
+        if number % 2 == 0:
+            yield number
+
+
+for number in even_numbers(10):
+    print(number)
+
+Output:
+
+2
+4
+6
+8
+10
+17. Practical Example - Reading Data
+
+Generators can be useful for processing data one line at a time.
+
+def read_lines(filename):
+
+    with open(filename, "r") as file:
+
+        for line in file:
+            yield line.strip()
+
+
+for line in read_lines("data.txt"):
+    print(line)
+
+This avoids loading the entire file into memory at once.
+
+18. Iterator vs Generator
+Iterator	Generator
+Can be created using iter()	Created using yield
+Can require a custom class	Usually created using a function
+Uses __iter__() and __next__()	Python automatically handles iterator methods
+More code may be required	Usually simpler
+Useful for custom iteration logic	Useful for lazy data generation
+19. Advantages of Generators
+
+Generators provide several benefits:
+
+Memory efficient
+Produce values one at a time
+Useful for large datasets
+Easy to create
+Support lazy evaluation
+Useful for processing streams of data
+20. Quick Summary
+Iterable
+↓
+Object that can be looped over
+
+Iterator
+↓
+Produces values one at a time
+
+iter()
+↓
+Creates an iterator
+
+next()
+↓
+Gets the next value
+
+StopIteration
+↓
+Indicates no more values
+
+Generator
+↓
+Special type of iterator
+
+yield
+↓
+Produces a value and pauses execution
+
+Generator Expression
+↓
+Compact way to create a generator
+21. Important Keywords
+iter()
+next()
+__iter__()
+__next__()
+StopIteration
+yield
+22. Conclusion
+
+Iterators provide a way to access elements one at a time, while generators provide a simple and memory-efficient way to create iterators.
+
+Understanding iter(), next(), yield, generator functions, and generator expressions is important for writing efficient Python programs.
+
+⭐ This file is part of my Python learning journey and focuses on building strong programming fundamentals.
